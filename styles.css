@@ -1,16 +1,27 @@
+/* Claude Chat Timeline: vertical timeline with blue nodes connected by a line */
+
 #cct-panel {
+  --cct-blue: #2f6fed;
+  --cct-blue-soft: rgba(47, 111, 237, 0.18);
+  --cct-line: #8fb0f5;
+  --cct-bg: #fbfcff;
+  --cct-fg: #1f2a3d;
+  --cct-border: #d6e0f5;
+  --cct-hover: #eef3fe;
+  --cct-muted: #b7c2d6;
+
   position: fixed;
   top: 70px;
   right: 16px;
-  width: 270px;
+  width: 280px;
   max-height: calc(100vh - 110px);
   display: flex;
   flex-direction: column;
-  background: #fffdf8;
-  color: #2b2a27;
-  border: 1px solid #ddd6c8;
-  border-radius: 12px;
-  box-shadow: 0 6px 24px rgba(0, 0, 0, 0.12);
+  background: var(--cct-bg);
+  color: var(--cct-fg);
+  border: 1px solid var(--cct-border);
+  border-radius: 14px;
+  box-shadow: 0 8px 28px rgba(31, 42, 61, 0.14);
   font: 13px/1.4 system-ui, -apple-system, "Segoe UI", sans-serif;
   z-index: 2147483000;
   overflow: hidden;
@@ -20,8 +31,9 @@
   display: flex;
   justify-content: space-between;
   align-items: center;
-  padding: 10px 12px 6px;
-  font-weight: 600;
+  padding: 12px 12px 8px 14px;
+  font-weight: 650;
+  color: var(--cct-blue);
 }
 
 #cct-actions {
@@ -31,16 +43,16 @@
 }
 
 #cct-hide-crossed {
-  border: 1px solid #ddd6c8;
+  border: 1px solid var(--cct-border);
   background: none;
-  color: inherit;
+  color: var(--cct-fg);
   font: 500 11px/1 system-ui, -apple-system, "Segoe UI", sans-serif;
   padding: 4px 7px;
   border-radius: 6px;
   cursor: pointer;
   opacity: 0.75;
 }
-#cct-hide-crossed:hover { opacity: 1; }
+#cct-hide-crossed:hover { opacity: 1; border-color: var(--cct-blue); }
 
 #cct-hide {
   border: none;
@@ -48,40 +60,87 @@
   font-size: 18px;
   line-height: 1;
   cursor: pointer;
-  color: inherit;
+  color: var(--cct-fg);
   opacity: 0.6;
 }
 #cct-hide:hover { opacity: 1; }
 
 #cct-search {
-  margin: 0 12px 8px;
-  padding: 6px 8px;
-  border: 1px solid #ddd6c8;
+  margin: 0 12px 10px;
+  padding: 6px 9px;
+  border: 1px solid var(--cct-border);
   border-radius: 8px;
   font: inherit;
   background: #fff;
   color: inherit;
+  outline: none;
 }
+#cct-search:focus { border-color: var(--cct-blue); box-shadow: 0 0 0 3px var(--cct-blue-soft); }
 
 #cct-list {
   list-style: none;
   margin: 0;
-  padding: 0 6px 8px;
+  padding: 2px 8px 12px;
   overflow-y: auto;
 }
 
+/* ---- timeline entries ---- */
 #cct-list li {
+  position: relative;
   display: flex;
   gap: 8px;
-  padding: 7px 8px;
-  border-radius: 8px;
+  padding: 8px 8px 8px 40px;
+  min-height: 24px;
+  border-radius: 10px;
   cursor: pointer;
 }
-#cct-list li:hover { background: #f1ebdf; }
-#cct-list li.cct-empty { cursor: default; opacity: 0.6; }
+#cct-list li:hover { background: var(--cct-hover); }
 
-.cct-text { flex: 1 1 auto; min-width: 0; }
+/* connecting line, centered under the circles */
+#cct-list li::before {
+  content: "";
+  position: absolute;
+  left: 20px;
+  top: 0;
+  bottom: 0;
+  width: 2px;
+  background: var(--cct-line);
+}
+#cct-list li:first-child::before { top: 19px; }
+#cct-list li:last-child::before { bottom: calc(100% - 19px); }
+#cct-list li:only-child::before,
+#cct-list li.cct-empty::before { display: none; }
 
+/* the circle */
+.cct-num {
+  position: absolute;
+  left: 10px;
+  top: 8px;
+  width: 22px;
+  height: 22px;
+  box-sizing: border-box;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 50%;
+  background: var(--cct-blue);
+  color: #fff;
+  font-size: 11px;
+  font-weight: 700;
+  box-shadow: 0 0 0 3px var(--cct-bg);
+  transition: transform 0.15s, box-shadow 0.15s;
+  z-index: 1;
+}
+#cct-list li:hover .cct-num {
+  transform: scale(1.12);
+  box-shadow: 0 0 0 3px var(--cct-bg), 0 0 0 6px var(--cct-blue-soft);
+}
+
+.cct-text { flex: 1 1 auto; min-width: 0; padding-top: 2px; }
+
+#cct-list li.cct-empty { cursor: default; opacity: 0.6; padding-left: 10px; }
+
+/* cross-out button */
 .cct-x {
   flex: 0 0 auto;
   align-self: flex-start;
@@ -90,48 +149,48 @@
   color: inherit;
   font-size: 12px;
   line-height: 1;
-  padding: 3px 4px;
+  padding: 4px;
   border-radius: 4px;
   cursor: pointer;
   opacity: 0;
   transition: opacity 0.15s;
 }
 #cct-list li:hover .cct-x { opacity: 0.6; }
-.cct-x:hover { opacity: 1 !important; background: rgba(0, 0, 0, 0.08); }
+.cct-x:hover { opacity: 1 !important; background: var(--cct-blue-soft); }
 
+/* crossed-out entries: hollow grey node, struck-through text */
 #cct-list li.cct-crossed .cct-text {
   text-decoration: line-through;
   opacity: 0.45;
 }
-#cct-list li.cct-crossed .cct-num { opacity: 0.45; }
+#cct-list li.cct-crossed .cct-num {
+  background: var(--cct-bg);
+  color: var(--cct-muted);
+  border: 2px solid var(--cct-muted);
+}
 #cct-list li.cct-crossed .cct-x { opacity: 0.5; }
 
-.cct-num {
-  flex: 0 0 auto;
-  min-width: 20px;
-  font-weight: 600;
-  color: #c96442;
-}
-
+/* show-panel button */
 #cct-toggle {
   position: fixed;
   top: 70px;
   right: 16px;
-  width: 36px;
-  height: 36px;
+  width: 38px;
+  height: 38px;
   border-radius: 50%;
-  border: 1px solid #ddd6c8;
-  background: #fffdf8;
-  color: #2b2a27;
+  border: none;
+  background: #2f6fed;
+  color: #fff;
   font-size: 16px;
   cursor: pointer;
-  box-shadow: 0 4px 14px rgba(0, 0, 0, 0.12);
+  box-shadow: 0 4px 14px rgba(47, 111, 237, 0.4);
   z-index: 2147483000;
 }
 
+/* jump highlight on the message itself */
 @keyframes cct-flash-kf {
-  0% { box-shadow: 0 0 0 3px rgba(201, 100, 66, 0.8); }
-  100% { box-shadow: 0 0 0 3px rgba(201, 100, 66, 0); }
+  0% { box-shadow: 0 0 0 3px rgba(47, 111, 237, 0.85); }
+  100% { box-shadow: 0 0 0 3px rgba(47, 111, 237, 0); }
 }
 .cct-flash {
   border-radius: 10px;
@@ -139,9 +198,16 @@
 }
 
 @media (prefers-color-scheme: dark) {
-  #cct-panel, #cct-toggle { background: #2a2926; color: #ece9e2; border-color: #45423c; }
-  #cct-search { background: #1f1e1c; border-color: #45423c; }
-  #cct-list li:hover { background: #3a3833; }
-  #cct-hide-crossed { border-color: #45423c; }
-  .cct-x:hover { background: rgba(255, 255, 255, 0.1); }
+  #cct-panel {
+    --cct-blue: #5b8ff9;
+    --cct-blue-soft: rgba(91, 143, 249, 0.22);
+    --cct-line: #3d5f9e;
+    --cct-bg: #1d2330;
+    --cct-fg: #e3e8f2;
+    --cct-border: #33405a;
+    --cct-hover: #26304a;
+    --cct-muted: #5a6680;
+  }
+  #cct-search { background: #151a24; }
+  #cct-toggle { background: #5b8ff9; }
 }
