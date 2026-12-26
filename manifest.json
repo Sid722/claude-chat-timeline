@@ -1,7 +1,7 @@
 {
   "manifest_version": 3,
   "name": "Claude Chat Timeline",
-  "version": "1.3.0",
+  "version": "1.4.0",
   "description": "Adds a clickable timeline of your questions to claude.ai chats so you can jump back without scrolling.",
   "content_scripts": [
     {
