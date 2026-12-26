@@ -24,6 +24,24 @@
   font-weight: 600;
 }
 
+#cct-actions {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+
+#cct-hide-crossed {
+  border: 1px solid #ddd6c8;
+  background: none;
+  color: inherit;
+  font: 500 11px/1 system-ui, -apple-system, "Segoe UI", sans-serif;
+  padding: 4px 7px;
+  border-radius: 6px;
+  cursor: pointer;
+  opacity: 0.75;
+}
+#cct-hide-crossed:hover { opacity: 1; }
+
 #cct-hide {
   border: none;
   background: none;
@@ -62,6 +80,32 @@
 #cct-list li:hover { background: #f1ebdf; }
 #cct-list li.cct-empty { cursor: default; opacity: 0.6; }
 
+.cct-text { flex: 1 1 auto; min-width: 0; }
+
+.cct-x {
+  flex: 0 0 auto;
+  align-self: flex-start;
+  border: none;
+  background: none;
+  color: inherit;
+  font-size: 12px;
+  line-height: 1;
+  padding: 3px 4px;
+  border-radius: 4px;
+  cursor: pointer;
+  opacity: 0;
+  transition: opacity 0.15s;
+}
+#cct-list li:hover .cct-x { opacity: 0.6; }
+.cct-x:hover { opacity: 1 !important; background: rgba(0, 0, 0, 0.08); }
+
+#cct-list li.cct-crossed .cct-text {
+  text-decoration: line-through;
+  opacity: 0.45;
+}
+#cct-list li.cct-crossed .cct-num { opacity: 0.45; }
+#cct-list li.cct-crossed .cct-x { opacity: 0.5; }
+
 .cct-num {
   flex: 0 0 auto;
   min-width: 20px;
@@ -98,4 +142,6 @@
   #cct-panel, #cct-toggle { background: #2a2926; color: #ece9e2; border-color: #45423c; }
   #cct-search { background: #1f1e1c; border-color: #45423c; }
   #cct-list li:hover { background: #3a3833; }
+  #cct-hide-crossed { border-color: #45423c; }
+  .cct-x:hover { background: rgba(255, 255, 255, 0.1); }
 }
