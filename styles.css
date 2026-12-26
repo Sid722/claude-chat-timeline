@@ -1,0 +1,101 @@
+#cct-panel {
+  position: fixed;
+  top: 70px;
+  right: 16px;
+  width: 270px;
+  max-height: calc(100vh - 110px);
+  display: flex;
+  flex-direction: column;
+  background: #fffdf8;
+  color: #2b2a27;
+  border: 1px solid #ddd6c8;
+  border-radius: 12px;
+  box-shadow: 0 6px 24px rgba(0, 0, 0, 0.12);
+  font: 13px/1.4 system-ui, -apple-system, "Segoe UI", sans-serif;
+  z-index: 2147483000;
+  overflow: hidden;
+}
+
+#cct-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 10px 12px 6px;
+  font-weight: 600;
+}
+
+#cct-hide {
+  border: none;
+  background: none;
+  font-size: 18px;
+  line-height: 1;
+  cursor: pointer;
+  color: inherit;
+  opacity: 0.6;
+}
+#cct-hide:hover { opacity: 1; }
+
+#cct-search {
+  margin: 0 12px 8px;
+  padding: 6px 8px;
+  border: 1px solid #ddd6c8;
+  border-radius: 8px;
+  font: inherit;
+  background: #fff;
+  color: inherit;
+}
+
+#cct-list {
+  list-style: none;
+  margin: 0;
+  padding: 0 6px 8px;
+  overflow-y: auto;
+}
+
+#cct-list li {
+  display: flex;
+  gap: 8px;
+  padding: 7px 8px;
+  border-radius: 8px;
+  cursor: pointer;
+}
+#cct-list li:hover { background: #f1ebdf; }
+#cct-list li.cct-empty { cursor: default; opacity: 0.6; }
+
+.cct-num {
+  flex: 0 0 auto;
+  min-width: 20px;
+  font-weight: 600;
+  color: #c96442;
+}
+
+#cct-toggle {
+  position: fixed;
+  top: 70px;
+  right: 16px;
+  width: 36px;
+  height: 36px;
+  border-radius: 50%;
+  border: 1px solid #ddd6c8;
+  background: #fffdf8;
+  color: #2b2a27;
+  font-size: 16px;
+  cursor: pointer;
+  box-shadow: 0 4px 14px rgba(0, 0, 0, 0.12);
+  z-index: 2147483000;
+}
+
+@keyframes cct-flash-kf {
+  0% { box-shadow: 0 0 0 3px rgba(201, 100, 66, 0.8); }
+  100% { box-shadow: 0 0 0 3px rgba(201, 100, 66, 0); }
+}
+.cct-flash {
+  border-radius: 10px;
+  animation: cct-flash-kf 1.8s ease-out;
+}
+
+@media (prefers-color-scheme: dark) {
+  #cct-panel, #cct-toggle { background: #2a2926; color: #ece9e2; border-color: #45423c; }
+  #cct-search { background: #1f1e1c; border-color: #45423c; }
+  #cct-list li:hover { background: #3a3833; }
+}
