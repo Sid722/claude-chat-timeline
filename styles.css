@@ -54,6 +54,24 @@
 }
 #cct-hide-crossed:hover { opacity: 1; border-color: var(--cct-blue); }
 
+#cct-bottom {
+  width: 24px;
+  height: 24px;
+  border: none;
+  border-radius: 50%;
+  background: var(--cct-blue);
+  color: #fff;
+  font-size: 13px;
+  font-weight: 700;
+  line-height: 1;
+  cursor: pointer;
+  transition: transform 0.15s, box-shadow 0.15s;
+}
+#cct-bottom:hover {
+  transform: scale(1.1);
+  box-shadow: 0 0 0 4px var(--cct-blue-soft);
+}
+
 #cct-hide {
   border: none;
   background: none;

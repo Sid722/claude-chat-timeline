@@ -83,7 +83,13 @@
     hide.textContent = '×';
     hide.onclick = () => setOpen(false);
 
-    actions.append(hideCrossedBtn, hide);
+    const bottomBtn = document.createElement('button');
+    bottomBtn.id = 'cct-bottom';
+    bottomBtn.title = 'Jump to the bottom of the chat';
+    bottomBtn.textContent = '↓';
+    bottomBtn.onclick = scrollToBottom;
+
+    actions.append(hideCrossedBtn, bottomBtn, hide);
     header.append(title, actions);
 
     search = document.createElement('input');
@@ -141,6 +147,30 @@
     el.classList.remove('cct-flash');
     void el.offsetWidth; // restart animation
     el.classList.add('cct-flash');
+  }
+
+  // claude.ai scrolls the conversation inside its own container, not the window,
+  // so find the nearest scrollable ancestor of the messages and scroll that.
+  function findScrollContainer(el) {
+    let node = el && el.parentElement;
+    while (node && node !== document.body) {
+      const oy = getComputedStyle(node).overflowY;
+      if ((oy === 'auto' || oy === 'scroll' || oy === 'overlay') &&
+          node.scrollHeight > node.clientHeight + 1) return node;
+      node = node.parentElement;
+    }
+    return null;
+  }
+
+  function scrollToBottom() {
+    const msgs = findUserMessages();
+    const container = findScrollContainer(msgs[msgs.length - 1]);
+    if (container) {
+      container.scrollTo({ top: container.scrollHeight, behavior: 'smooth' });
+    } else {
+      const root = document.scrollingElement || document.documentElement;
+      window.scrollTo({ top: root.scrollHeight, behavior: 'smooth' });
+    }
   }
 
   function toggleCrossed(li, id) {
